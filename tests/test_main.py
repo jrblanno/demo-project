@@ -28,3 +28,9 @@ def test_greet_different_names():
         response = client.get(f"/greet/{name}")
         assert response.status_code == 200
         assert response.json() == {"greeting": f"Hello, {name}! Welcome to the demo project."}
+
+
+def test_goodbye():
+    response = client.get("/goodbye")
+    assert response.status_code == 200
+    assert response.json() == {"message": "Goodbye, see you next time!"}
