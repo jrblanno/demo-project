@@ -11,6 +11,13 @@ def test_health():
     assert response.json() == {"status": "healthy"}
 
 
+def test_status():
+    response = client.get("/status")
+    assert response.status_code == 200
+    data = response.json()
+    assert data == {"status": "healthy", "version": "1.0.0"}
+
+
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
